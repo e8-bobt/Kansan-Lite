@@ -8,7 +8,10 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Kansan">
-  <title>Kansan · Bảng quy đổi tiền tệ</title>
+  <title>Kansan · Quy đổi tiền tệ nhanh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Hammersmith+One&display=swap" rel="stylesheet">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
@@ -16,60 +19,66 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <main class="app-shell">
-    <!-- Top Header -->
-    <header class="topbar">
-      <div class="brand">
-        <img class="brand-icon" src="./icons/icon-128.png" alt="Kansan">
-        <div>
-          <h1>Kansan</h1>
-          <div class="subtitle">Quy đổi tiền tệ trực quan · Eleventh8</div>
+  <!-- Eleventh8 Standard Brand Header -->
+  <header class="e8-header">
+    <div class="e8-header-inner">
+      <div class="e8-brand-block">
+        <div class="e8-logo-frame">
+          <img src="./icons/icon-128.png" alt="Kansan">
+        </div>
+        <span class="e8-divider" aria-hidden="true"></span>
+        <div class="e8-title-group">
+          <h1 class="font-latin">KANSAN</h1>
+          <p class="e8-subtitle font-vi">Quy đổi tiền tệ nhanh theo tỷ giá ngân hàng</p>
         </div>
       </div>
-      <div class="topbar-actions">
-        <button id="installPwaBtn" class="secondary" style="display:none" title="Cài đặt ứng dụng">Cài đặt App</button>
-        <button id="refreshBtn" class="secondary icon-btn" title="Cập nhật tỷ giá" aria-label="Cập nhật tỷ giá">↻</button>
-        <button id="openSettingsBtn" class="secondary" aria-label="Cài đặt">Cài đặt</button>
-      </div>
-    </header>
 
+      <div class="e8-header-actions">
+        <button id="installPwaBtn" class="header-btn font-vi" style="display:none" title="Cài đặt ứng dụng">Cài đặt App</button>
+        <button id="refreshBtn" class="header-btn icon-only font-latin" title="Cập nhật tỷ giá" aria-label="Cập nhật tỷ giá">↻</button>
+        <button id="openSettingsBtn" class="header-btn font-vi" aria-label="Cài đặt">Cài đặt</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-shell">
     <!-- Bank Source & Rate Type Bar -->
     <section class="meta-bar" aria-label="Nguồn tỷ giá">
       <div class="source-selectors">
-        <select id="quickBank" aria-label="Ngân hàng">
+        <select id="quickBank" class="font-latin" aria-label="Ngân hàng">
           <option value="vpbank">VPBank</option>
           <option value="tpbank">TPBank</option>
           <option value="shinhan">Shinhan Bank</option>
-          <option value="market">Tỷ giá tham chiếu</option>
+          <option value="market" class="font-vi">Tỷ giá tham chiếu</option>
         </select>
-        <select id="quickRateType" aria-label="Loại tỷ giá">
+        <select id="quickRateType" class="font-vi" aria-label="Loại tỷ giá">
           <option value="transfer">Chuyển khoản</option>
           <option value="cash">Tiền mặt</option>
         </select>
       </div>
       <div class="rate-badge-group">
-        <span id="unitRateBadge" class="rate-pill">1 USD = — VND</span>
+        <span id="unitRateBadge" class="rate-pill font-latin">1 USD = — VND</span>
       </div>
     </section>
 
     <!-- Custom Number Input Box -->
     <section class="calc-card" aria-label="Nhập số tự chọn">
-      <div class="calc-label">
+      <div class="calc-label font-vi">
         <span>Nhập số tự chọn</span>
         <span>Tính hai chiều tức thì</span>
       </div>
       <div class="calc-grid">
         <div class="calc-box">
           <div class="calc-input-wrap">
-            <input id="customFromInput" type="number" inputmode="decimal" step="any" min="0" value="1" placeholder="Nhập số tiền...">
-            <span id="calcFromTag" class="calc-unit-tag">USD</span>
+            <input id="customFromInput" class="font-latin" type="number" inputmode="decimal" step="any" min="0" value="1" placeholder="0">
+            <span id="calcFromTag" class="calc-unit-tag font-latin">USD</span>
           </div>
         </div>
-        <button id="calcSwapBtn" class="swap-btn" type="button" title="Đảo chiều tiền tệ" aria-label="Đảo chiều tiền tệ">⇄</button>
+        <button id="calcSwapBtn" class="swap-btn font-latin" type="button" title="Đảo chiều tiền tệ" aria-label="Đảo chiều tiền tệ">⇄</button>
         <div class="calc-box">
           <div class="calc-input-wrap">
-            <input id="customToInput" type="number" inputmode="decimal" step="any" min="0" placeholder="Kết quả quy đổi">
-            <span id="calcToTag" class="calc-unit-tag">VND</span>
+            <input id="customToInput" class="font-latin" type="number" inputmode="decimal" step="any" min="0" placeholder="0">
+            <span id="calcToTag" class="calc-unit-tag font-latin">VND</span>
           </div>
         </div>
       </div>
@@ -78,93 +87,109 @@
     <!-- Two-Column Parallel Benchmark Table -->
     <section class="table-section" aria-label="Bảng mốc quy đổi song song">
       <div class="table-toolbar">
-        <h2 class="table-title">Bảng mốc quy đổi nhanh (1 → 100K)</h2>
-        <span class="table-hint">Bấm vào từng dòng để mở mức lẻ</span>
+        <h2 class="table-title font-vi">Bảng mốc quy đổi nhanh (<span class="font-latin">1 → 100K</span>)</h2>
+        <span class="table-hint font-vi">Bấm vào từng dòng để mở mức lẻ</span>
       </div>
 
       <div class="currency-pair-bar">
-        <select id="fromCurrency" aria-label="Đơn vị tiền tệ nguồn"></select>
-        <button id="tableSwapBtn" class="table-swap-btn" type="button" title="Đổi vị trí 2 cột" aria-label="Đổi vị trí 2 cột">⇄</button>
-        <select id="toCurrency" aria-label="Đơn vị tiền tệ đích"></select>
+        <select id="fromCurrency" class="font-vi" aria-label="Đơn vị tiền tệ nguồn"></select>
+        <button id="tableSwapBtn" class="table-swap-btn font-latin" type="button" title="Đổi vị trí 2 cột" aria-label="Đổi vị trí 2 cột">⇄</button>
+        <select id="toCurrency" class="font-vi" aria-label="Đơn vị tiền tệ đích"></select>
       </div>
 
       <div class="rate-table-wrap">
-        <div class="rate-table-head">
-          <div id="colLeftHeader">Đơn vị gốc (USD)</div>
-          <div id="colRightHeader">Quy đổi (VND)</div>
+        <div class="rate-table-head font-vi">
+          <div id="colLeftHeader">Đơn vị gốc (<span class="font-latin">USD</span>)</div>
+          <div id="colRightHeader">Quy đổi (<span class="font-latin">VND</span>)</div>
         </div>
         <div id="rateRows" class="rate-rows"></div>
       </div>
     </section>
 
-    <!-- Footer Status -->
-    <footer class="status-bar">
+    <!-- Live Sync Status Bar -->
+    <div class="status-bar font-vi">
       <span id="statusText">Đang tải tỷ giá…</span>
-      <span id="updatedText"></span>
-    </footer>
+      <span id="updatedText" class="font-latin"></span>
+    </div>
   </main>
 
-  <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
+  <!-- Eleventh8 Standard Brand Footer -->
+  <footer class="e8-footer">
+    <div class="e8-footer-top-rule" aria-hidden="true"></div>
+    <div class="e8-footer-inner">
+      <div class="e8-motto-row font-latin">
+        <span class="e8-motto-left">EX INSANIA SANITAS</span>
+        <span class="e8-mark" aria-hidden="true">
+          <span class="e8-mark-eleven"><span></span><span></span></span>
+          <span class="e8-mark-eight">8</span>
+        </span>
+        <span class="e8-motto-right">EX FURORE LUCIDITAS</span>
+      </div>
+      <div class="e8-copyright font-latin">© 2026 <strong>eleventh8™</strong></div>
+    </div>
+  </footer>
+
+  <div id="copyToast" class="copy-toast font-vi" role="status" aria-live="polite"></div>
 
   <!-- Settings Modal -->
   <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal-panel">
       <div class="modal-head">
-        <h2 id="settingsTitle">Cài đặt Kansan</h2>
-        <button id="closeSettingsBtn" class="secondary icon-btn" aria-label="Đóng">✕</button>
+        <h2 id="settingsTitle" class="font-vi">Cài đặt <span class="font-latin">Kansan</span></h2>
+        <button id="closeSettingsBtn" class="secondary icon-btn font-latin" aria-label="Đóng">✕</button>
       </div>
 
       <div class="settings-section">
-        <h3>Nguồn tỷ giá mặc định</h3>
+        <h3 class="font-vi">Nguồn tỷ giá mặc định</h3>
         <div class="field">
-          <label for="settingsBank">Ngân hàng / nguồn dữ liệu</label>
-          <select id="settingsBank">
+          <label for="settingsBank" class="font-vi">Ngân hàng / nguồn dữ liệu</label>
+          <select id="settingsBank" class="font-latin">
             <option value="vpbank">VPBank</option>
             <option value="tpbank">TPBank</option>
             <option value="shinhan">Shinhan Bank</option>
-            <option value="market">Tỷ giá tham chiếu</option>
+            <option value="market" class="font-vi">Tỷ giá tham chiếu</option>
           </select>
         </div>
         <div class="field">
-          <label for="settingsRateType">Loại tỷ giá</label>
-          <select id="settingsRateType">
+          <label for="settingsRateType" class="font-vi">Loại tỷ giá</label>
+          <select id="settingsRateType" class="font-vi">
             <option value="transfer">Chuyển khoản (mặc định)</option>
             <option value="cash">Tiền mặt</option>
           </select>
         </div>
         <div class="field">
-          <label for="corsProxyInput">CORS Proxy (tùy chọn cho trình duyệt web)</label>
-          <input id="corsProxyInput" type="url" placeholder="Ví dụ: https://api.allorigins.win/raw?url=">
-          <p class="note">Do trình duyệt giới hạn truy cập trực tiếp (CORS) tới website ngân hàng, Kansan tự động dùng tỷ giá tham chiếu trực tiếp nếu chưa cấu hình proxy.</p>
+          <label for="corsProxyInput" class="font-vi"><span class="font-latin">CORS Proxy</span> (tùy chọn cho trình duyệt web)</label>
+          <input id="corsProxyInput" class="font-latin" type="url" placeholder="https://api.allorigins.win/raw?url=">
+          <p class="note font-vi">Do trình duyệt giới hạn truy cập trực tiếp (<span class="font-latin">CORS</span>) tới website ngân hàng, <span class="font-latin">Kansan</span> tự động dùng tỷ giá tham chiếu trực tiếp nếu chưa cấu hình proxy.</p>
         </div>
         <div style="display:flex;align-items:center;gap:12px;">
-          <button id="saveSettingsBtn" type="button">Lưu thay đổi</button>
-          <span id="settingsSavedStatus" style="color:var(--g);font-size:12px;font-weight:600;"></span>
+          <button id="saveSettingsBtn" class="font-vi" type="button">Lưu thay đổi</button>
+          <span id="settingsSavedStatus" class="font-vi" style="color:var(--g);font-size:12px;font-weight:600;"></span>
         </div>
       </div>
 
       <div class="settings-section">
-        <h3>Thêm nguồn ngân hàng khác</h3>
+        <h3 class="font-vi">Thêm nguồn ngân hàng khác</h3>
         <div class="source-form">
           <div class="field" style="margin:0">
-            <label for="sourceNameInput">Tên ngân hàng</label>
-            <input id="sourceNameInput" type="text" placeholder="Ví dụ: Vietcombank">
+            <label for="sourceNameInput" class="font-vi">Tên ngân hàng</label>
+            <input id="sourceNameInput" class="font-vi" type="text" placeholder="Ví dụ: Vietcombank">
           </div>
           <div class="field" style="margin:0">
-            <label for="sourceUrlInput">Địa chỉ trang tỷ giá (HTTPS)</label>
-            <input id="sourceUrlInput" type="url" placeholder="https://www.example.com/ty-gia">
+            <label for="sourceUrlInput" class="font-vi">Địa chỉ trang tỷ giá (<span class="font-latin">HTTPS</span>)</label>
+            <input id="sourceUrlInput" class="font-latin" type="url" placeholder="https://www.example.com/ty-gia">
           </div>
           <div style="display:flex;align-items:center;gap:12px;">
-            <button id="addSourceBtn" type="button">Thêm nguồn</button>
-            <span id="addSourceStatus" style="color:var(--g);font-size:12px;"></span>
+            <button id="addSourceBtn" class="font-vi" type="button">Thêm nguồn</button>
+            <span id="addSourceStatus" class="font-vi" style="color:var(--g);font-size:12px;"></span>
           </div>
         </div>
         <div id="customSourcesList" class="source-list"></div>
       </div>
 
       <div class="settings-section">
-        <h3>Cách Kansan tính quy đổi</h3>
-        <p class="note">Ngoại tệ → VND: áp dụng giá ngân hàng <strong>mua vào</strong>. VND → Ngoại tệ: áp dụng giá ngân hàng <strong>bán ra</strong>. Ngoại tệ A → Ngoại tệ B: quy đổi trung gian qua VND.</p>
+        <h3 class="font-vi">Cách <span class="font-latin">Kansan</span> tính quy đổi</h3>
+        <p class="note font-vi">Ngoại tệ → <span class="font-latin">VND</span>: áp dụng giá ngân hàng <strong>mua vào</strong>. <span class="font-latin">VND</span> → Ngoại tệ: áp dụng giá ngân hàng <strong>bán ra</strong>. Ngoại tệ A → Ngoại tệ B: quy đổi trung gian qua <span class="font-latin">VND</span>.</p>
       </div>
     </div>
   </div>

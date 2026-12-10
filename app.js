@@ -173,8 +173,8 @@ function updateUnitLabels() {
   const { fromCurrency, toCurrency } = state.settings;
   $('calcFromTag').textContent = fromCurrency;
   $('calcToTag').textContent = toCurrency;
-  $('colLeftHeader').textContent = `Đơn vị gốc (${fromCurrency})`;
-  $('colRightHeader').textContent = `Quy đổi (${toCurrency})`;
+  $('colLeftHeader').innerHTML = `Đơn vị gốc (<span class="font-latin">${fromCurrency}</span>)`;
+  $('colRightHeader').innerHTML = `Quy đổi (<span class="font-latin">${toCurrency}</span>)`;
 
   if (state.rateData?.ratesVndPerUnit) {
     const oneUnit = convertAmount(1, fromCurrency, toCurrency, state.rateData.ratesVndPerUnit);
