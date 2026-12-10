@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#3d5919">
-  <meta name="description" content="Kansan · Bảng quy đổi tiền tệ nhanh song song theo tỷ giá ngân hàng Việt Nam">
+  <meta name="description" content="Kansan · Bảng quy đổi tiền tệ nhanh song song & Konbini theo tỷ giá ngân hàng Việt Nam">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Kansan">
@@ -61,50 +61,117 @@
       </div>
     </section>
 
-    <!-- Custom Number Input Box -->
-    <section class="calc-card" aria-label="Nhập số tự chọn">
-      <div class="calc-label font-vi">
-        <span>Nhập số tự chọn</span>
-        <span>Tính hai chiều tức thì</span>
-      </div>
-      <div class="calc-grid">
-        <div class="calc-box">
-          <div class="calc-input-wrap">
-            <input id="customFromInput" class="font-latin" type="number" inputmode="decimal" step="any" min="0" value="1" placeholder="0">
-            <span id="calcFromTag" class="calc-unit-tag font-latin">USD</span>
+    <!-- Primary Mode Switcher Tabs -->
+    <nav class="mode-tabs" role="tablist" aria-label="Chế độ quy đổi">
+      <button id="tabStandardBtn" class="mode-tab active font-vi" type="button" role="tab" aria-selected="true" aria-controls="panelStandard">
+        Bảng quy đổi chuẩn
+      </button>
+      <button id="tabKonbiniBtn" class="mode-tab font-latin" type="button" role="tab" aria-selected="false" aria-controls="panelKonbini">
+        KONBINI <span class="tab-badge font-vi">Du lịch</span>
+      </button>
+    </nav>
+
+    <!-- =========================================================
+         TAB 1: STANDARD BENCHMARK CONVERTER
+         ========================================================= -->
+    <div id="panelStandard" class="tab-panel active" role="tabpanel" aria-labelledby="tabStandardBtn">
+      <!-- Custom Number Input Box -->
+      <section class="calc-card" aria-label="Nhập số tự chọn">
+        <div class="calc-label font-vi">
+          <span>Nhập số tự chọn</span>
+          <span>Tính hai chiều tức thì</span>
+        </div>
+        <div class="calc-grid">
+          <div class="calc-box">
+            <div class="calc-input-wrap">
+              <input id="customFromInput" class="font-latin" type="number" inputmode="decimal" step="any" min="0" value="1" placeholder="0">
+              <span id="calcFromTag" class="calc-unit-tag font-latin">USD</span>
+            </div>
+          </div>
+          <button id="calcSwapBtn" class="swap-btn font-latin" type="button" title="Đảo chiều tiền tệ" aria-label="Đảo chiều tiền tệ">⇄</button>
+          <div class="calc-box">
+            <div class="calc-input-wrap">
+              <input id="customToInput" class="font-latin" type="number" inputmode="decimal" step="any" min="0" placeholder="0">
+              <span id="calcToTag" class="calc-unit-tag font-latin">VND</span>
+            </div>
           </div>
         </div>
-        <button id="calcSwapBtn" class="swap-btn font-latin" type="button" title="Đảo chiều tiền tệ" aria-label="Đảo chiều tiền tệ">⇄</button>
-        <div class="calc-box">
-          <div class="calc-input-wrap">
-            <input id="customToInput" class="font-latin" type="number" inputmode="decimal" step="any" min="0" placeholder="0">
-            <span id="calcToTag" class="calc-unit-tag font-latin">VND</span>
+      </section>
+
+      <!-- Two-Column Parallel Benchmark Table -->
+      <section class="table-section" aria-label="Bảng mốc quy đổi song song">
+        <div class="table-toolbar">
+          <h2 class="table-title font-vi">Bảng mốc quy đổi nhanh (<span class="font-latin">1 → 100K</span>)</h2>
+          <span class="table-hint font-vi">Bấm vào từng dòng để mở mức lẻ</span>
+        </div>
+
+        <div class="currency-pair-bar">
+          <select id="fromCurrency" class="font-vi" aria-label="Đơn vị tiền tệ nguồn"></select>
+          <button id="tableSwapBtn" class="table-swap-btn font-latin" type="button" title="Đổi vị trí 2 cột" aria-label="Đổi vị trí 2 cột">⇄</button>
+          <select id="toCurrency" class="font-vi" aria-label="Đơn vị tiền tệ đích"></select>
+        </div>
+
+        <div class="rate-table-wrap">
+          <div class="rate-table-head font-vi">
+            <div id="colLeftHeader">Đơn vị gốc (<span class="font-latin">USD</span>)</div>
+            <div id="colRightHeader">Quy đổi (<span class="font-latin">VND</span>)</div>
+          </div>
+          <div id="rateRows" class="rate-rows"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- =========================================================
+         TAB 2: KONBINI (TOURIST / LAZY QUICK PRICE & CART GUIDE)
+         ========================================================= -->
+    <div id="panelKonbini" class="tab-panel" role="tabpanel" aria-labelledby="tabKonbiniBtn" hidden>
+      <section class="konbini-hero">
+        <div class="konbini-hero-top">
+          <div>
+            <h2 class="konbini-title font-latin">KONBINI</h2>
+            <p class="konbini-desc font-vi">Kéo thanh trượt dưới từng món để chọn số lượng mua và ước lượng nhanh tổng hóa đơn khi đi du lịch.</p>
+          </div>
+          <div class="konbini-target-wrap">
+            <label for="konbiniTargetCurrency" class="font-vi">Quy đổi sang</label>
+            <select id="konbiniTargetCurrency" class="font-latin" aria-label="Tiền tệ quy đổi đích">
+              <option value="VND">VND</option>
+              <option value="USD">USD</option>
+              <option value="EUR">EUR</option>
+              <option value="JPY">JPY</option>
+            </select>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Two-Column Parallel Benchmark Table -->
-    <section class="table-section" aria-label="Bảng mốc quy đổi song song">
-      <div class="table-toolbar">
-        <h2 class="table-title font-vi">Bảng mốc quy đổi nhanh (<span class="font-latin">1 → 100K</span>)</h2>
-        <span class="table-hint font-vi">Bấm vào từng dòng để mở mức lẻ</span>
-      </div>
+        <!-- Country / Region Pills -->
+        <div id="konbiniCountryBar" class="konbini-country-bar" role="tablist" aria-label="Chọn quốc gia du lịch"></div>
+      </section>
 
-      <div class="currency-pair-bar">
-        <select id="fromCurrency" class="font-vi" aria-label="Đơn vị tiền tệ nguồn"></select>
-        <button id="tableSwapBtn" class="table-swap-btn font-latin" type="button" title="Đổi vị trí 2 cột" aria-label="Đổi vị trí 2 cột">⇄</button>
-        <select id="toCurrency" class="font-vi" aria-label="Đơn vị tiền tệ đích"></select>
-      </div>
-
-      <div class="rate-table-wrap">
-        <div class="rate-table-head font-vi">
-          <div id="colLeftHeader">Đơn vị gốc (<span class="font-latin">USD</span>)</div>
-          <div id="colRightHeader">Quy đổi (<span class="font-latin">VND</span>)</div>
+      <!-- Konbini Price Benchmark List -->
+      <section class="konbini-board" aria-label="Bảng mức giá tham chiếu">
+        <div id="konbiniContextBanner" class="konbini-context-banner"></div>
+        <div class="konbini-table-head font-vi">
+          <div>Mức giá &amp; món tham chiếu</div>
+          <div id="konbiniRightHeader">Thành tiền (<span class="font-latin">VND</span>)</div>
         </div>
-        <div id="rateRows" class="rate-rows"></div>
-      </div>
-    </section>
+        <div id="konbiniRows" class="konbini-rows"></div>
+
+        <!-- Estimated Total Bar at Bottom -->
+        <div id="konbiniTotalCard" class="konbini-total-card" aria-live="polite">
+          <div class="konbini-total-top">
+            <div class="konbini-total-label-group">
+              <span class="konbini-total-title font-vi">Ước lượng tổng giá phải trả</span>
+              <span id="konbiniTotalCount" class="konbini-total-count font-vi">Chưa chọn sản phẩm nào (kéo thanh trượt bên trên)</span>
+            </div>
+            <button id="konbiniResetBtn" class="secondary konbini-reset-btn font-vi" type="button" title="Đặt lại toàn bộ số lượng về 0">Đặt lại</button>
+          </div>
+          <div class="konbini-total-values">
+            <div id="konbiniTotalLocal" class="konbini-total-local font-latin">0 JPY</div>
+            <div id="konbiniTotalConverted" class="konbini-total-converted font-latin">0 VND</div>
+            <div id="konbiniTotalLazyHint" class="konbini-total-hint font-vi">Kéo thanh trượt dưới từng món để cộng dồn nhanh</div>
+          </div>
+        </div>
+      </section>
+    </div>
 
     <!-- Live Sync Status Bar -->
     <div class="status-bar font-vi">
