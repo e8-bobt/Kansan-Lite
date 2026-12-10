@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3d5919">
+  <meta name="description" content="Kansan · Bảng quy đổi tiền tệ nhanh song song theo tỷ giá ngân hàng Việt Nam">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Kansan">
+  <title>Kansan · Bảng quy đổi tiền tệ</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon.png">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="./icons/icon-128.png" alt="Kansan">
+        <div>
+          <h1>Kansan</h1>
+          <div class="subtitle">Quy đổi tiền tệ trực quan · Eleventh8</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button id="installPwaBtn" class="secondary" style="display:none" title="Cài đặt ứng dụng">Cài đặt App</button>
+        <button id="refreshBtn" class="secondary icon-btn" title="Cập nhật tỷ giá" aria-label="Cập nhật tỷ giá">↻</button>
+        <button id="openSettingsBtn" class="secondary" aria-label="Cài đặt">Cài đặt</button>
+      </div>
+    </header>
+
+    <!-- Bank Source & Rate Type Bar -->
+    <section class="meta-bar" aria-label="Nguồn tỷ giá">
+      <div class="source-selectors">
+        <select id="quickBank" aria-label="Ngân hàng">
+          <option value="vpbank">VPBank</option>
+          <option value="tpbank">TPBank</option>
+          <option value="shinhan">Shinhan Bank</option>
+          <option value="market">Tỷ giá tham chiếu</option>
+        </select>
+        <select id="quickRateType" aria-label="Loại tỷ giá">
+          <option value="transfer">Chuyển khoản</option>
+          <option value="cash">Tiền mặt</option>
+        </select>
+      </div>
+      <div class="rate-badge-group">
+        <span id="unitRateBadge" class="rate-pill">1 USD = — VND</span>
+      </div>
+    </section>
+
+    <!-- Custom Number Input Box -->
+    <section class="calc-card" aria-label="Nhập số tự chọn">
+      <div class="calc-label">
+        <span>Nhập số tự chọn</span>
+        <span>Tính hai chiều tức thì</span>
+      </div>
+      <div class="calc-grid">
+        <div class="calc-box">
+          <div class="calc-input-wrap">
+            <input id="customFromInput" type="number" inputmode="decimal" step="any" min="0" value="1" placeholder="Nhập số tiền...">
+            <span id="calcFromTag" class="calc-unit-tag">USD</span>
+          </div>
+        </div>
+        <button id="calcSwapBtn" class="swap-btn" type="button" title="Đảo chiều tiền tệ" aria-label="Đảo chiều tiền tệ">⇄</button>
+        <div class="calc-box">
+          <div class="calc-input-wrap">
+            <input id="customToInput" type="number" inputmode="decimal" step="any" min="0" placeholder="Kết quả quy đổi">
+            <span id="calcToTag" class="calc-unit-tag">VND</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Parallel Benchmark Table -->
+    <section class="table-section" aria-label="Bảng mốc quy đổi song song">
+      <div class="table-toolbar">
+        <h2 class="table-title">Bảng mốc quy đổi nhanh (1 → 100K)</h2>
+        <span class="table-hint">Bấm vào từng dòng để mở mức lẻ</span>
+      </div>
+
+      <div class="currency-pair-bar">
+        <select id="fromCurrency" aria-label="Đơn vị tiền tệ nguồn"></select>
+        <button id="tableSwapBtn" class="table-swap-btn" type="button" title="Đổi vị trí 2 cột" aria-label="Đổi vị trí 2 cột">⇄</button>
+        <select id="toCurrency" aria-label="Đơn vị tiền tệ đích"></select>
+      </div>
+
+      <div class="rate-table-wrap">
+        <div class="rate-table-head">
+          <div id="colLeftHeader">Đơn vị gốc (USD)</div>
+          <div id="colRightHeader">Quy đổi (VND)</div>
+        </div>
+        <div id="rateRows" class="rate-rows"></div>
+      </div>
+    </section>
+
+    <!-- Footer Status -->
+    <footer class="status-bar">
+      <span id="statusText">Đang tải tỷ giá…</span>
+      <span id="updatedText"></span>
+    </footer>
+  </main>
+
+  <div id="copyToast" class="copy-toast" role="status" aria-live="polite"></div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="settingsTitle">Cài đặt Kansan</h2>
+        <button id="closeSettingsBtn" class="secondary icon-btn" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="settings-section">
+        <h3>Nguồn tỷ giá mặc định</h3>
+        <div class="field">
+          <label for="settingsBank">Ngân hàng / nguồn dữ liệu</label>
+          <select id="settingsBank">
+            <option value="vpbank">VPBank</option>
+            <option value="tpbank">TPBank</option>
+            <option value="shinhan">Shinhan Bank</option>
+            <option value="market">Tỷ giá tham chiếu</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="settingsRateType">Loại tỷ giá</label>
+          <select id="settingsRateType">
+            <option value="transfer">Chuyển khoản (mặc định)</option>
+            <option value="cash">Tiền mặt</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="corsProxyInput">CORS Proxy (tùy chọn cho trình duyệt web)</label>
+          <input id="corsProxyInput" type="url" placeholder="Ví dụ: https://api.allorigins.win/raw?url=">
+          <p class="note">Do trình duyệt giới hạn truy cập trực tiếp (CORS) tới website ngân hàng, Kansan tự động dùng tỷ giá tham chiếu trực tiếp nếu chưa cấu hình proxy.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button id="saveSettingsBtn" type="button">Lưu thay đổi</button>
+          <span id="settingsSavedStatus" style="color:var(--g);font-size:12px;font-weight:600;"></span>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Thêm nguồn ngân hàng khác</h3>
+        <div class="source-form">
+          <div class="field" style="margin:0">
+            <label for="sourceNameInput">Tên ngân hàng</label>
+            <input id="sourceNameInput" type="text" placeholder="Ví dụ: Vietcombank">
+          </div>
+          <div class="field" style="margin:0">
+            <label for="sourceUrlInput">Địa chỉ trang tỷ giá (HTTPS)</label>
+            <input id="sourceUrlInput" type="url" placeholder="https://www.example.com/ty-gia">
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button id="addSourceBtn" type="button">Thêm nguồn</button>
+            <span id="addSourceStatus" style="color:var(--g);font-size:12px;"></span>
+          </div>
+        </div>
+        <div id="customSourcesList" class="source-list"></div>
+      </div>
+
+      <div class="settings-section">
+        <h3>Cách Kansan tính quy đổi</h3>
+        <p class="note">Ngoại tệ → VND: áp dụng giá ngân hàng <strong>mua vào</strong>. VND → Ngoại tệ: áp dụng giá ngân hàng <strong>bán ra</strong>. Ngoại tệ A → Ngoại tệ B: quy đổi trung gian qua VND.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./rates.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
